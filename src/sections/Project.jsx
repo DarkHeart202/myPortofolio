@@ -1,3 +1,4 @@
+import LazyMount from "../components/LazyMount";
 import { ContactShadows, Environment } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Suspense, useState } from "react";
@@ -115,62 +116,64 @@ export default function Project() {
         </div>
 
         <div className="spotlight-card border border-navy-300 bg-navy-100/60 backdrop-blur-md rounded-lg h-96 md:h-full">
-          <CanvasLoader />
-          <Canvas camera={{ position: [0, 0, 10], fov: 45 }}>
-            <Environment
-              files="/hdri/potsdamer_platz_1k.hdr"
-              environmentIntensity={0.8}
-            />
-
-            {/* إضاءة عامة ناعمة */}
-            <ambientLight intensity={0.3} />
-
-            {/* Key Light: الإضاءة الأساسية من أعلى اليسار */}
-            <directionalLight
-              position={[-4, 7, 5]}
-              intensity={2}
-              color="#fff1df"
-            />
-
-            {/* Fill Light: توضيح تفاصيل الكيسة السوداء */}
-            <directionalLight
-              position={[5, 3, 4]}
-              intensity={0.8}
-              color="#d6e4ff"
-            />
-
-            {/* Rim Light: إضاءة الحواف من الخلف */}
-            <directionalLight
-              position={[0, 5, -4]}
-              intensity={1.5}
-              color="#8daaff"
-            />
-            <Suspense fallback={null}>
-              {/* <group
-                  scale={1.92}
-                  position={[0.2, -2.8, 0]}
-                  rotation={[0, -0.5, 0]}
+          <LazyMount>
+            <CanvasLoader />
+            <Canvas camera={{ position: [0, 0, 10], fov: 45 }} dpr={[1, 1.5]}>
+              <Environment
+                files="/hdri/potsdamer_platz_1k.hdr"
+                environmentIntensity={0.8}
+              />
+  
+              {/* إضاءة عامة ناعمة */}
+              <ambientLight intensity={0.3} />
+  
+              {/* Key Light: الإضاءة الأساسية من أعلى اليسار */}
+              <directionalLight
+                position={[-4, 7, 5]}
+                intensity={2}
+                color="#fff1df"
+              />
+  
+              {/* Fill Light: توضيح تفاصيل الكيسة السوداء */}
+              <directionalLight
+                position={[5, 3, 4]}
+                intensity={0.8}
+                color="#d6e4ff"
+              />
+  
+              {/* Rim Light: إضاءة الحواف من الخلف */}
+              <directionalLight
+                position={[0, 5, -4]}
+                intensity={1.5}
+                color="#8daaff"
+              />
+              <Suspense fallback={null}>
+                {/* <group
+                    scale={1.92}
+                    position={[0.2, -2.8, 0]}
+                    rotation={[0, -0.5, 0]}
+                  >
+                    <DemoComputer texture={currentProject.texture} />
+                  </group> */}
+  
+                <group
+                  scale={4.3}
+                  position={[1.2, -1.5, 0]}
+                  rotation={[0.25, -0.4, 0]}
                 >
-                  <DemoComputer texture={currentProject.texture} />
-                </group> */}
-
-              <group
-                scale={4.3}
-                position={[1.2, -1.5, 0]}
-                rotation={[0.25, -0.4, 0]}
-              >
-                <DemoPc texture={currentProject.texture} />
-              </group>
-            </Suspense>
-
-            <ContactShadows
-              position={[0, -2.1, -0.2]}
-              opacity={0.6}
-              scale={10}
-              blur={10}
-              far={4}
-            />
-          </Canvas>
+                  <DemoPc texture={currentProject.texture} />
+                </group>
+              </Suspense>
+  
+              <ContactShadows
+                position={[0, -2.1, -0.2]}
+                opacity={0.6}
+                scale={10}
+                blur={10}
+                far={4}
+              />
+            </Canvas>
+          </LazyMount>
         </div>
       </div>
     </AnimatedSection>

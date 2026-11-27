@@ -1,6 +1,7 @@
+import LazyMount from "../components/LazyMount";
 import Globe from "react-globe.gl";
 import Button from "../components/Button";
-import { useRef, useEffect } from "react";
+import { useRef } from "react";
 import { useState } from "react";
 import AnimatedSection from "../components/AnimatedSection";
 
@@ -15,19 +16,14 @@ function About() {
   }
   const globeRef = useRef();
 
-  useEffect(() => {
-    if (globeRef.current) {
-      const controls = globeRef.current.controls();
-      controls.autoRotate = true;
-      controls.autoRotateSpeed = 0.8;
+  // بيشتغل كل ما الكرة الأرضية تتعرض
+  function handleGlobeReady() {
+    const controls = globeRef.current.controls();
+    controls.autoRotate = true;
+    controls.autoRotateSpeed = 0.8;
 
-      globeRef.current.pointOfView({
-        lat: 20,
-        lng: 0,
-        altitude: 2.5,
-      });
-    }
-  }, []);
+    globeRef.current.pointOfView({ lat: 20, lng: 0, altitude: 2.5 });
+  }
 
   return (
     <AnimatedSection id="about" className="c-space my-20 max-w-7xl mx-auto">
@@ -78,26 +74,29 @@ function About() {
             <p className="text-base text-[#afb0b6] font-fira">03</p>
             {/* 2. ضفنا overflow-hidden و w-full هنا لحماية الكارد في الموبايل */}
             <div className="rounded-3xl w-full sm:h-[326px] h-[300px] flex justify-center items-center overflow-hidden">
-              <Globe
-                height={326}
-                width={326}
-                backgroundColor="rgba(0,0,0,0)"
-                backgroundOpacity={0.5}
-                showAtmosphere
-                showGraticules
-                ref={globeRef}
-                globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-                bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
-                labelsData={[
-                  {
-                    lat: 31.0409,
-                    lng: 31.3785,
-                    text: "I'm here!",
-                    color: "white",
-                    size: 50,
-                  },
-                ]}
-              />
+              <LazyMount className="w-full h-full flex justify-center items-center">
+                <Globe
+                  height={326}
+                  width={326}
+                  backgroundColor="rgba(0,0,0,0)"
+                  backgroundOpacity={0.5}
+                  showAtmosphere
+                  showGraticules
+                  ref={globeRef}
+                  onGlobeReady={handleGlobeReady}
+                  globeImageUrl="/textures/globe/earth-night.jpg"
+                  bumpImageUrl="/textures/globe/earth-topology.png"
+                  labelsData={[
+                    {
+                      lat: 31.0409,
+                      lng: 31.3785,
+                      text: "I'm here!",
+                      color: "white",
+                      size: 50,
+                    },
+                  ]}
+                />
+              </LazyMount>
             </div>
             <div className="mt-auto">
               <p className="grid-headtext">

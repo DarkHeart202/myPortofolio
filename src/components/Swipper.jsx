@@ -187,6 +187,8 @@ const Carousel_003 = ({
                 className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.015]"
                 src={image.src}
                 alt={image.alt}
+                loading="lazy"
+                decoding="async"
               />
             </SwiperSlide>
           ))}

@@ -1,3 +1,4 @@
+import LazyMount from "../components/LazyMount";
 import { Canvas } from "@react-three/fiber";
 import { workExperiences } from "../constants";
 import { ContactShadows, Environment } from "@react-three/drei";
@@ -17,55 +18,57 @@ function Experience() {
 
         <div className="work-container">
           <div className="work-canvas spotlight-card">
-            <CanvasLoader />
-            <Canvas
-              shadows
-              dpr={[1, 2]}
-              gl={{
-                antialias: true,
-                toneMapping: THREE.ACESFilmicToneMapping,
-                toneMappingExposure: 0.85, // تقليل الـ Exposure قليلاً لضبط السطوع (كان 1)
-              }}
-              camera={{ position: [0, 0, 8], fov: 35 }}
-            >
-              <color attach="background" args={["#080d20"]} />
-              {/* 1. إضاءة محيطية خفيفة هادئة */}
-              <ambientLight intensity={0.35} /> {/* تقليل من 0.5 إلى 0.35 */}
-              {/* 2. الإضاءة الرئيسية (Key Light) مع الظلال */}
-              <directionalLight
-                position={[4, 6, 5]}
-                intensity={1.4} // تقليل من 2 إلى 1.4 لمنع السطوع الزائد
-                castShadow
-                shadow-mapSize={[1024, 1024]}
-              />
-              {/* 3. إضاءة التعبئة الموازنة (Fill Light) */}
-              <directionalLight
-                position={[-4, 2, 3]}
-                intensity={0.4} // تقليل من 0.7 إلى 0.4
-              />
-              {/* 4. البيئة والموديل والظلال الأرضية */}
-              <Suspense fallback={null}>
-                <Environment
-                  files="/hdri/studio_small_03_1k.hdr"
-                  environmentIntensity={0.6}
+            <LazyMount>
+              <CanvasLoader />
+              <Canvas
+                shadows
+                dpr={[1, 1.5]}
+                gl={{
+                  antialias: true,
+                  toneMapping: THREE.ACESFilmicToneMapping,
+                  toneMappingExposure: 0.85, // تقليل الـ Exposure قليلاً لضبط السطوع (كان 1)
+                }}
+                camera={{ position: [0, 0, 8], fov: 35 }}
+              >
+                <color attach="background" args={["#080d20"]} />
+                {/* 1. إضاءة محيطية خفيفة هادئة */}
+                <ambientLight intensity={0.35} /> {/* تقليل من 0.5 إلى 0.35 */}
+                {/* 2. الإضاءة الرئيسية (Key Light) مع الظلال */}
+                <directionalLight
+                  position={[4, 6, 5]}
+                  intensity={1.4} // تقليل من 2 إلى 1.4 لمنع السطوع الزائد
+                  castShadow
+                  shadow-mapSize={[1024, 1024]}
                 />
-                {/* إضافة تحكم بشدة انعكاس البيئة */}
-                <Developer
-                  position-y={-2.1}
-                  scale={2.3}
-                  animationName={animationName}
-                  rotation={[0, 0.3, 0]}
+                {/* 3. إضاءة التعبئة الموازنة (Fill Light) */}
+                <directionalLight
+                  position={[-4, 2, 3]}
+                  intensity={0.4} // تقليل من 0.7 إلى 0.4
                 />
-                <ContactShadows
-                  position={[0, -3.01, 0]} // محاذاة مكان الظل أسفل قدم الشخصية تماماً
-                  opacity={0.5}
-                  scale={5}
-                  blur={2.5}
-                  far={4}
-                />
-              </Suspense>
-              {/* <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} /> */}
-            </Canvas>
+                {/* 4. البيئة والموديل والظلال الأرضية */}
+                <Suspense fallback={null}>
+                  <Environment
+                    files="/hdri/studio_small_03_1k.hdr"
+                    environmentIntensity={0.6}
+                  />
+                  {/* إضافة تحكم بشدة انعكاس البيئة */}
+                  <Developer
+                    position-y={-2.1}
+                    scale={2.3}
+                    animationName={animationName}
+                    rotation={[0, 0.3, 0]}
+                  />
+                  <ContactShadows
+                    position={[0, -3.01, 0]} // محاذاة مكان الظل أسفل قدم الشخصية تماماً
+                    opacity={0.5}
+                    scale={5}
+                    blur={2.5}
+                    far={4}
+                  />
+                </Suspense>
+                {/* <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} /> */}
+              </Canvas>
+            </LazyMount>
           </div>
 
           <div className="work-content spotlight-card">

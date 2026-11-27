@@ -1,11 +1,14 @@
 import { useGSAP } from "@gsap/react";
 import { useGLTF, useVideoTexture } from "@react-three/drei";
 import gsap from "gsap";
-import { Suspense, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 
 // الفيديو بقى في كومبوننت لوحده، عشان الشاشة بس هي اللي تستنى التحميل
 function ScreenVideo({ src }) {
   const txt = useVideoTexture(src);
+
+  // وقف الفيديو لما يتشال من الشاشة
+  useEffect(() => () => txt.image.pause(), [txt]);
   return <meshBasicMaterial map={txt} toneMapped={false} />;
 }
 

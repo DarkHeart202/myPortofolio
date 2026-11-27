@@ -151,6 +151,9 @@ export default function Background({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // على الموبايل مابنشغلش الخلفية المتحركة عشان توفر الذاكرة
+    if (window.matchMedia("(pointer: coarse)").matches) return;
+
     const getViewport = () => {
       const w = Math.max(
         1,

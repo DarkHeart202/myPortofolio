@@ -1,3 +1,4 @@
+import LazyMount from "../components/LazyMount";
 import {
   ContactShadows,
   Environment,
@@ -52,67 +53,69 @@ function HeroSection() {
       <div className="w-full h-full absolute">
         {/* اللودر هنا أصبح HTML Overlay يقرأ useProgress ويغطي الـ Canvas حتى ينتهي التحميل */}
 
-        <CanvasLoader />
-        <Canvas className="w-full h-full">
-          <PerspectiveCamera makeDefault position={[0, 0, 30]} />
-
-          {/* 1. بيئة إضاءة خفيفة بتنور الـ Materials من كل الاتجاهات بنعومة */}
-          <Environment
-            files="/hdri/potsdamer_platz_1k.hdr"
-            environmentIntensity={0.4}
-          />
-
-          {/* 2. إضاءة محيطية معتدلة تظهر ألوان الشاشة والكيسة والمكتب */}
-          <ambientLight intensity={1.2} />
-
-          {/* 3. ضوء رئيسي من الأمام والأعلى قليلاً (Z أبعد) عشان يضرب في وش المكتب مش يعكس لورا */}
-          <directionalLight position={[0, 3, 18]} intensity={1.2} />
-
-          {/* 4. ضوء جانبي خفيف يبرز تفاصيل كيسة الـ PC على اليمين */}
-          <directionalLight position={[10, 10, 5]} intensity={0.5} />
-
-          {/* Testing Rotation */}
-          {/* <OrbitControls makeDefault enableZoom={true} /> */}
-
-          <Suspense fallback={null}>
-            <HeroCamera isMobile={isMobile} isActive={isActive}>
-              <AseemModel
-                scale={sizes.aseemScale}
-                position={sizes.aseemPosition}
-                rotation={sizes.aseemRotation}
-                // scale={sizes.aseemScale}
-                // position={sizes.aseemPosition}
-                // rotation={[
-                //   (rotX * Math.PI) / 180,
-                //   (rotY * Math.PI) / 180,
-                //   (rotZ * Math.PI) / 180,
-                // ]}
-              />
-            </HeroCamera>
-
-            <Float floatIntensity={3} speed={2.5} rotationIntensity={0.5}>
-              <group>
-                <TailwindLogo
-                  position={sizes.targetPosition}
-                  scale={sizes.targetScale}
+        <LazyMount>
+          <CanvasLoader />
+          <Canvas className="w-full h-full" dpr={[1, 1.5]}>
+            <PerspectiveCamera makeDefault position={[0, 0, 30]} />
+  
+            {/* 1. بيئة إضاءة خفيفة بتنور الـ Materials من كل الاتجاهات بنعومة */}
+            <Environment
+              files="/hdri/potsdamer_platz_1k.hdr"
+              environmentIntensity={0.4}
+            />
+  
+            {/* 2. إضاءة محيطية معتدلة تظهر ألوان الشاشة والكيسة والمكتب */}
+            <ambientLight intensity={1.2} />
+  
+            {/* 3. ضوء رئيسي من الأمام والأعلى قليلاً (Z أبعد) عشان يضرب في وش المكتب مش يعكس لورا */}
+            <directionalLight position={[0, 3, 18]} intensity={1.2} />
+  
+            {/* 4. ضوء جانبي خفيف يبرز تفاصيل كيسة الـ PC على اليمين */}
+            <directionalLight position={[10, 10, 5]} intensity={0.5} />
+  
+            {/* Testing Rotation */}
+            {/* <OrbitControls makeDefault enableZoom={true} /> */}
+  
+            <Suspense fallback={null}>
+              <HeroCamera isMobile={isMobile} isActive={isActive}>
+                <AseemModel
+                  scale={sizes.aseemScale}
+                  position={sizes.aseemPosition}
+                  rotation={sizes.aseemRotation}
+                  // scale={sizes.aseemScale}
+                  // position={sizes.aseemPosition}
+                  // rotation={[
+                  //   (rotX * Math.PI) / 180,
+                  //   (rotY * Math.PI) / 180,
+                  //   (rotZ * Math.PI) / 180,
+                  // ]}
                 />
-                <ReactIcon
-                  position={sizes.reactLogoPosition}
-                  scale={sizes.reactLogoScale}
-                />
-                <Rings position={sizes.ringPosition} />
-              </group>
-            </Float>
-          </Suspense>
-
-          <ContactShadows
-            position={[0, -4.5, 0]}
-            opacity={0.75}
-            scale={20}
-            blur={2.5}
-            far={4.5}
-          />
-        </Canvas>
+              </HeroCamera>
+  
+              <Float floatIntensity={3} speed={2.5} rotationIntensity={0.5}>
+                <group>
+                  <TailwindLogo
+                    position={sizes.targetPosition}
+                    scale={sizes.targetScale}
+                  />
+                  <ReactIcon
+                    position={sizes.reactLogoPosition}
+                    scale={sizes.reactLogoScale}
+                  />
+                  <Rings position={sizes.ringPosition} />
+                </group>
+              </Float>
+            </Suspense>
+  
+            <ContactShadows
+              position={[0, -4.5, 0]}
+              opacity={0.75}
+              scale={20}
+              blur={2.5}
+              far={4.5}
+            />
+          </Canvas>
+        </LazyMount>
       </div>
 
       <HeroAtom />
