@@ -45,7 +45,10 @@ function Experience() {
               />
               {/* 4. البيئة والموديل والظلال الأرضية */}
               <Suspense fallback={null}>
-                <Environment preset="studio" environmentIntensity={0.6} />{" "}
+                <Environment
+                  files="/hdri/studio_small_03_1k.hdr"
+                  environmentIntensity={0.6}
+                />
                 {/* إضافة تحكم بشدة انعكاس البيئة */}
                 <Developer
                   position-y={-2.1}

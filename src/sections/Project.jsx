@@ -115,7 +115,10 @@ export default function Project() {
         <div className="spotlight-card border border-navy-300 bg-navy-100/60 backdrop-blur-md rounded-lg h-96 md:h-full">
           <CanvasLoader />
           <Canvas camera={{ position: [0, 0, 10], fov: 45 }}>
-            <Environment preset="city" environmentIntensity={0.8} />
+            <Environment
+              files="/hdri/potsdamer_platz_1k.hdr"
+              environmentIntensity={0.8}
+            />
 
             {/* إضاءة عامة ناعمة */}
             <ambientLight intensity={0.3} />

@@ -57,7 +57,10 @@ function HeroSection() {
           <PerspectiveCamera makeDefault position={[0, 0, 30]} />
 
           {/* 1. بيئة إضاءة خفيفة بتنور الـ Materials من كل الاتجاهات بنعومة */}
-          <Environment preset="city" environmentIntensity={0.4} />
+          <Environment
+            files="/hdri/potsdamer_platz_1k.hdr"
+            environmentIntensity={0.4}
+          />
 
           {/* 2. إضاءة محيطية معتدلة تظهر ألوان الشاشة والكيسة والمكتب */}
           <ambientLight intensity={1.2} />
