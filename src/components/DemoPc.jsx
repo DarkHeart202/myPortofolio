@@ -1,17 +1,18 @@
 import { useGSAP } from "@gsap/react";
 import { useGLTF, useVideoTexture } from "@react-three/drei";
 import gsap from "gsap";
-import { useRef } from "react";
+import { Suspense, useRef } from "react";
+
+// الفيديو بقى في كومبوننت لوحده، عشان الشاشة بس هي اللي تستنى التحميل
+function ScreenVideo({ src }) {
+  const txt = useVideoTexture(src);
+  return <meshBasicMaterial map={txt} toneMapped={false} />;
+}
 
 export default function DemoPc(props) {
   const group = useRef();
   const { nodes, materials } = useGLTF("/models/personal_computer.glb");
-  const txt = useVideoTexture(
-    props.texture ? props.texture : "/textures/project/project1.mp4",
-  );
-  if (txt) {
-    txt.flipY = true; // خلّيها true بدل false
-  }
+  const src = props.texture || "/textures/project/project1.mp4";
 
   useGSAP(
     () => {
@@ -56,9 +57,14 @@ export default function DemoPc(props) {
               castShadow
               receiveShadow
               geometry={nodes.Cube_Screen_0.geometry}
-              material={materials.Screen}
             >
-              <meshBasicMaterial map={txt} toneMapped={false} />
+              {/* شاشة سودا لحد ما الفيديو يحمّل */}
+              <Suspense
+                key={src}
+                fallback={<meshBasicMaterial color="black" />}
+              >
+                <ScreenVideo src={src} />
+              </Suspense>
             </mesh>
             <mesh
               castShadow
@@ -72,5 +78,3 @@ export default function DemoPc(props) {
     </group>
   );
 }
-
-// useGLTF.preload("/models/personal_computer.glb");

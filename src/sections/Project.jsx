@@ -28,6 +28,7 @@ export default function Project() {
         <div className="flex flex-col gap-5 relative sm:p-10 py-10 px-5 shadow-2xl shadow-navy-200">
           <div className="absolute top-0 right-0">
             <img
+              key={currentProject.spotlight}
               src={currentProject.spotlight}
               alt="spotlight"
               className="w-full h-96 object-cover rounded-xl"
@@ -39,6 +40,7 @@ export default function Project() {
             style={currentProject.logoStyle}
           >
             <img
+              key={currentProject.logo}
               src={currentProject.logo}
               alt="logo"
               className="w-12 h-12 object-contain shadow-sm"
